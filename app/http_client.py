@@ -27,6 +27,7 @@ class Client:
             headers = {}
 
         if api:
+            # separated the instance check so non OAuth2Token dicts are still factored in
             if not self.oauth2_token or not (
                 isinstance(self.oauth2_token, OAuth2Token)) or self.oauth2_token.expired:
                     self.refresh_oauth2()

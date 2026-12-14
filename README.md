@@ -1,21 +1,19 @@
-# Instructions
+# OAuth2 token refresh fix (Python)
 
-## Run Tests Locally (venv)
+A take-home debugging task. The HTTP client in `app/http_client.py` accepts a token as an `OAuth2Token`, a plain dict or nothing, but it only refreshed missing or expired `OAuth2Token` objects. A dict token was never refreshed, so requests went out with stale credentials.
 
-1. Create a virtual environment:
-	- `python -m venv .venv`
-2. Activate it:
-	- PowerShell: `.\.venv\Scripts\Activate.ps1`
-	- CMD: `.\.venv\Scripts\activate.bat`
-    - BASH: `source ./.venv/bin/activate`
-3. Install dependencies:
-	- `pip install -r requirements.txt`
-4. Run tests:
-	- `python -m pytest -v`
+I changed the check so any token that isn't a valid `OAuth2Token` gets refreshed. The full write-up, with edge cases the tests still don't cover, is in [EXPLANATION.md](EXPLANATION.md).
 
-## Build And Run Tests With Docker
+## Run the tests
 
-1. Build the image:
-	- `docker build -t test-token .`
-2. Run tests in the container:
-	- `docker run --rm test-token`
+```bash
+pip install -r requirements.txt
+python -m pytest -v
+```
+
+Or with Docker:
+
+```bash
+docker build -t token-fix .
+docker run --rm token-fix
+```
